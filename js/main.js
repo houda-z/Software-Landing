@@ -1,3 +1,5 @@
+
+
 const billingSwitch = document.querySelector('.billing-switch');
 const prices = document.querySelectorAll('.plan-price');
 
@@ -9,6 +11,7 @@ billingSwitch.addEventListener('click', () => {
     price.textContent = isAnnual ? price.dataset.annual : price.dataset.monthly;
   });
 });
+
 const testimonials = [
   { quote: 'Now I an Manage my Remote Team in Easy Way', name: 'Alber Riera', role: 'CEO of Patah Hati Agency' },
   { quote: 'Our Traffic Grew Faster Than We Expected', name: 'Client Name', role: 'Example Company' }
@@ -29,3 +32,11 @@ function showTestimonial(step) {
 
 document.querySelector('.arrow-prev').addEventListener('click', () => showTestimonial(-1));
 document.querySelector('.arrow-next').addEventListener('click', () => showTestimonial(1));
+const form = document.querySelector('.cta-form');
+const message = document.querySelector('.cta-message');
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  message.textContent = 'Thank you for subscribing!';
+  form.reset();
+});
