@@ -1,3 +1,24 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+
 :root {
   --font-main: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --color-primary: #1F2A6B;
@@ -662,9 +683,6 @@ img {
 
 .guide-card:hover {
   background-color: var(--color-primary-light);
-}
-
-.guide-card:hover {
   translate: 0 -6px;
 }
 
@@ -1345,4 +1363,123 @@ img {
   .cta-box {
     padding: 48px 16px;
   }
+}
+
+.container {
+  max-width: calc(var(--container-width) + 48px);
+}
+
+.partners .container {
+  max-width: 1178px;
+}
+
+.nav-link.active,
+.nav-link:active {
+  color: var(--color-accent);
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--color-white);
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .header-inner {
+    gap: 16px;
+  }
+
+  .header-inner .btn {
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .nav-menu.is-open {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 24px;
+    background-color: var(--color-primary);
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 993px) {
+  .business-power {
+    padding: 56px 0 160px;
+  }
+
+  .section-header {
+    margin-bottom: 80px;
+  }
+
+  .section-title {
+    line-height: 64px;
+  }
+
+  .business-grid {
+    gap: 16px;
+  }
+
+  .business-card {
+    min-height: 400px;
+    padding: 64px 24px 24px;
+  }
+
+  .business-circle {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 40px;
+  }
+
+  .card-title {
+    font-size: 24px;
+    line-height: 32px;
+    margin-bottom: 24px;
+  }
+
+  .card-text {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  .featured-content {
+    max-width: 634px;
+  }
+
+  .featured-title {
+    font-size: clamp(48px, 4.4vw, 64px);
+    line-height: 1.375;
+    margin-bottom: 64px;
+  }
+
+  .featured-num {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .featured-text {
+    font-size: 16px;
+    line-height: 27px;
+  }
+}
+
+.news-title {
+  color: var(--color-primary);
 }

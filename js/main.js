@@ -1,4 +1,20 @@
+const navLinks = document.querySelectorAll('.nav-link');
+const navMenu = document.querySelector('.nav-menu');
+const menuToggle = document.querySelector('.menu-toggle');
 
+menuToggle.addEventListener('click', () => {
+  const isOpen = navMenu.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    navLinks.forEach((item) => item.classList.remove('active'));
+    link.classList.add('active');
+    navMenu.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});
 
 const billingSwitch = document.querySelector('.billing-switch');
 const prices = document.querySelectorAll('.plan-price');
@@ -40,3 +56,18 @@ form.addEventListener('submit', (event) => {
   message.textContent = 'Thank you for subscribing!';
   form.reset();
 });
+if (window.gsap && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  const targets = '.hero-content > *, .partners-list, .section-title, .business-card, .featured-content, .seo-traffic-media, .seo-traffic-content, .seo-guide-title, .guide-card, .works-intro, .work-feature, .work-item, .pricing-title, .plan, .testimonial, .news-card, .cta-box';
+
+  gsap.utils.toArray(targets).forEach((element) => {
+    gsap.from(element, {
+      opacity: 0,
+      y: 40,
+      duration: 0.8,
+      clearProps: 'all',
+      scrollTrigger: { trigger: element, start: 'top 85%', once: true }
+    });
+  });
+}
